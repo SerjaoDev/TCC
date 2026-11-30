@@ -7,7 +7,7 @@ date_default_timezone_set('America/Sao_Paulo');
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $professor_id = $_SESSION["id"] ?? null;
 
-if (!$id || !$professor_id) {
+if (!$id || $professor_id === null || $professor_id === '') {
     header("Location: turmas.php");
     exit;
 }
@@ -65,11 +65,11 @@ $ultimo_acesso = $totais['ultimo_acesso_prog'] ?? $aluno['ultimo_acesso'] ?? nul
 
 // Configuração dos Níveis
 $niveis_config = [
-    1 => ['nome' => 'Nível 1: O Alfabeto', 'total' => 13, 'icone' => '🔤'],
-    2 => ['nome' => 'Nível 2: As Sílabas Fáceis', 'total' => 20, 'icone' => '🧩'],
-    3 => ['nome' => 'Nível 3: As Sílabas Complexas', 'total' => 25, 'icone' => '🧠'],
-    4 => ['nome' => 'Nível 4: Palavras e Pequenas Frases', 'total' => 20, 'icone' => '📖'],
-    5 => ['nome' => 'Nível 5: Leitura Fluente', 'total' => 15, 'icone' => '🏆']
+    1 => ['nome' => 'Nível 1: O Alfabeto', 'total' => 13],
+    2 => ['nome' => 'Nível 2: As Sílabas Fáceis', 'total' => 20],
+    3 => ['nome' => 'Nível 3: As Sílabas Complexas', 'total' => 25],
+    4 => ['nome' => 'Nível 4: Palavras e Pequenas Frases', 'total' => 20],
+    5 => ['nome' => 'Nível 5: Leitura Fluente', 'total' => 15]
 ];
 ?>
 
@@ -158,7 +158,7 @@ $niveis_config = [
             ?>
                 <div class="nivel">
                     <div class="nivel-topo">
-                        <span><?= $n_info['icone'] ?> <?= $n_info['nome'] ?></span>
+                        <span><?= $n_info['nome'] ?></span>
                         <span><?= $fases_no_nivel ?> / <?= $n_info['total'] ?> fases (<?= $porcentagem_nivel ?>%)</span>
                     </div>
                     <div class="barra">

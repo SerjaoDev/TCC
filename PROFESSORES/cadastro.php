@@ -1,3 +1,16 @@
+<?php
+$errosCadastro = [
+    'campos' => 'Preencha todos os campos.',
+    'email' => 'Informe um e-mail válido.',
+    'senhas' => 'As senhas não coincidem.',
+    'senha_curta' => 'A senha deve ter pelo menos 6 caracteres.',
+    'duplicado' => 'Já existe uma conta com esse e-mail.',
+    'banco' => 'Não foi possível cadastrar. Tente novamente.',
+];
+$mensagemErro = isset($_GET['erro']) && isset($errosCadastro[$_GET['erro']])
+    ? $errosCadastro[$_GET['erro']]
+    : '';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -31,6 +44,10 @@
 
             <p>Cadastre-se para acessar o sistema.</p>
         </header>
+
+        <?php if ($mensagemErro !== ''): ?>
+            <div class="alerta-erro" role="alert"><?= $mensagemErro ?></div>
+        <?php endif; ?>
 
         <form action="php/cadastrar.php" method="POST" class="login-form">
 

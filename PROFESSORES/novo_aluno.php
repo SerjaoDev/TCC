@@ -2,12 +2,8 @@
 include("php/verificar.php");
 include("php/conexao.php");
 
+// A sessão já foi validada por php/verificar.php.
 $professor_id = $_SESSION["id"] ?? null;
-
-if (!$professor_id) {
-    header("Location: index.php");
-    exit;
-}
 
 // Recebe o ID da turma via GET (caso venha da página de uma turma específica)
 $turma_id = filter_input(INPUT_GET, 'turma', FILTER_VALIDATE_INT);

@@ -1,3 +1,14 @@
+<?php
+$errosLogin = [
+    'campos' => 'Preencha o e-mail e a senha.',
+    'nao_encontrado' => 'Não existe professor cadastrado com esse e-mail.',
+    'senha' => 'Senha incorreta.',
+    'banco' => 'Não foi possível consultar o banco. Tente novamente.',
+];
+$mensagemErro = isset($_GET['erro']) && isset($errosLogin[$_GET['erro']])
+    ? $errosLogin[$_GET['erro']]
+    : '';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -31,6 +42,10 @@
 
             <p>Faça login para acessar seu painel.</p>
         </header>
+
+        <?php if ($mensagemErro !== ''): ?>
+            <div class="alerta-erro" role="alert"><?= $mensagemErro ?></div>
+        <?php endif; ?>
 
         <form action="php/login.php" method="POST" class="login-form">
 

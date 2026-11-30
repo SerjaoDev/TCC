@@ -7,7 +7,7 @@ date_default_timezone_set('America/Sao_Paulo');
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $professor_id = $_SESSION["id"] ?? null;
 
-if (!$id || !$professor_id) {
+if (!$id || $professor_id === null || $professor_id === '') {
     header("Location: alunos.php");
     exit;
 }
