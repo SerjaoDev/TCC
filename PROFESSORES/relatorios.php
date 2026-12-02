@@ -12,8 +12,8 @@ if(!isset($_GET["turma"])){
 
 $turma_id = $_GET["turma"];
 
-// 🎯 TOTAL DE FASES DO SEU APP (13 + 20 + 25 + 15 + 12 = 85)
-$TOTAL_FASES_APP = 85; 
+// 🎯 TOTAL DE FASES DO SEU APP (13 + 22 + 26 + 20 + 15 = 96)
+$TOTAL_FASES_APP = 96;
 
 $sqlTurma = "SELECT * FROM turmas
 WHERE id='$turma_id'
@@ -177,14 +177,14 @@ while($aluno = $alunos->fetch_assoc()){
     $fases = $aluno["licoes_concluidas"];
 
     // Lógica das estrelas conforme os marcos exatos de cada nível
-    if ($fases >= 85) {
-        $estrelas = 5; // Nível 5 completo
-    } elseif ($fases >= 73) {
-        $estrelas = 4; // Nível 4 completo
-    } elseif ($fases >= 58) {
-        $estrelas = 3; // Nível 3 completo
-    } elseif ($fases >= 33) {
-        $estrelas = 2; // Nível 2 completo
+    if ($fases >= 96) {
+        $estrelas = 5; // Nível 5 completo (13+22+26+20+15)
+    } elseif ($fases >= 81) {
+        $estrelas = 4; // Nível 4 completo (13+22+26+20)
+    } elseif ($fases >= 61) {
+        $estrelas = 3; // Nível 3 completo (13+22+26)
+    } elseif ($fases >= 35) {
+        $estrelas = 2; // Nível 2 completo (13+22)
     } elseif ($fases >= 13) {
         $estrelas = 1; // Nível 1 completo
     } else {

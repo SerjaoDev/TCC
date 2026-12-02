@@ -263,35 +263,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['concluir_fase'])) {
                     <img src="../img/circo.png" alt="Circo" onerror="this.src='../img/logo.png'">
                 </div>
                 <div class="card-img-e4" id="e4-img-6" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="CI">
-                    <img src="" alt="" onerror="this.style.display='none'">
+                    <img src="../img/cidade.png" alt="Cidade" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-7" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="CO">
                     <img src="../img/coelho.png" alt="Coelho" onerror="this.src='../img/logo.png'">
                 </div>
                 <div class="card-img-e4" id="e4-img-8" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="CO">
-                    <img src="" alt="../img/coruja.png" onerror="this.style.display='none'">
+                    <img src="../img/coruja.png" alt="Coruja" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-9" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="CU">
-                    <img src="../img/cubo.png" alt="Cubo" onerror="this.src='../img/logo.png'">
+                    <img src="../img/cubo.jpeg" alt="Cubo" onerror="this.src='../img/logo.png'">
                 </div>
                 <div class="card-img-e4" id="e4-img-10" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="CU">
-                    <img src="" alt="" onerror="this.style.display='none'">
+                    <img src="../img/cueca.jpg" alt="Cueca" onerror="this.style.display='none'">
                 </div>
                 <!-- Pegadinhas / Erradas -->
                 <div class="card-img-e4" id="e4-img-11" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="ERRADA">
-                    <img src="../img/abelha.png" alt="" onerror="this.style.display='none'">
+                    <img src="../img/abelha.png" alt="Abelha" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-12" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="ERRADA">
-                    <img src="../img/dado.png" alt="" onerror="this.style.display='none'">
+                    <img src="../img/dado.png" alt="Dado" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-13" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="ERRADA">
-                    <img src="../img/estrela.png" alt="" onerror="this.style.display='none'">
+                    <img src="../img/estrela.png" alt="Estrela" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-14" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="ERRADA">
-                    <img src="../img/baleia.png" alt="" onerror="this.style.display='none'">
+                    <img src="../img/baleia.png" alt="Baleia" onerror="this.style.display='none'">
                 </div>
                 <div class="card-img-e4" id="e4-img-15" draggable="true" ondragstart="arrastarImagemE4(event)" data-silaba-correta="ERRADA">
-                    <img src="../img/Jacare.png" alt="" onerror="this.style.display='none'">
+                    <img src="../img/Jacare.png" alt="Jacare" onerror="this.style.display='none'">
                 </div>
             </div>
         </div>

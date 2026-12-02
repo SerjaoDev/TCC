@@ -17,28 +17,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['salvar_prova'])) {
     $percentual = round(($nota / $total) * 100, 2);
 
     try {
-        $pdo->beginTransaction();
-
-        $stmt = $pdo->prepare(
-            'INSERT INTO provas (aluno_id, nota, total, percentual)
-             VALUES (:aluno_id, :nota, :total, :percentual)'
-        );
-        $stmt->execute([
-            ':aluno_id'   => $aluno_id,
-            ':nota'       => $nota,
-            ':total'      => $total,
-            ':percentual' => $percentual,
-        ]);
-
-        // A prova é a 13ª fase do nível 1: também entra no progresso do aluno.
+        // A prova é a 13ª e última fase do nível 1. O progresso é gravado
+        // primeiro e de forma independente: assim a fase é marcada como
+        // concluída mesmo que o registro da nota falhe.
         $stmtProgresso = $pdo->prepare(
             'INSERT INTO progresso (aluno_id, estrutura_id, nivel_atual, licoes_concluidas)
              VALUES (:aluno_id, 1, 13, 1)
-             ON DUPLICATE KEY UPDATE licoes_concluidas = 1'
+             ON DUPLICATE KEY UPDATE licoes_concluidas = licoes_concluidas + 1'
         );
         $stmtProgresso->execute([':aluno_id' => $aluno_id]);
 
-        $pdo->commit();
+        // Registra a nota da prova sem desfazer o progresso em caso de erro.
+        try {
+            $stmt = $pdo->prepare(
+                'INSERT INTO provas (aluno_id, nota, total, percentual)
+                 VALUES (:aluno_id, :nota, :total, :percentual)'
+            );
+            $stmt->execute([
+                ':aluno_id'   => $aluno_id,
+                ':nota'       => $nota,
+                ':total'      => $total,
+                ':percentual' => $percentual,
+            ]);
+        } catch (PDOException $e) {
+            error_log('Erro ao registrar a nota da prova: ' . $e->getMessage());
+        }
 
         echo json_encode([
             'status'     => 'sucesso',
@@ -47,11 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['salvar_prova'])) {
             'percentual' => $percentual,
         ]);
     } catch (PDOException $e) {
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
         error_log($e->getMessage());
-        echo json_encode(['status' => 'erro', 'mensagem' => 'Não foi possível salvar a prova.']);
+        echo json_encode(['status' => 'erro', 'mensagem' => 'Não foi possível salvar o progresso.']);
     }
     exit;
 }

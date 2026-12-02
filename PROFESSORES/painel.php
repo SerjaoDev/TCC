@@ -6,7 +6,7 @@ include("php/conexao.php");
 $professor_id = $_SESSION["id"] ?? null;
 
 // Total de fases do app
-$TOTAL_FASES_APP = 85;
+$TOTAL_FASES_APP = 96;
 
 // 1. Total de alunos do professor (Prepared Statement)
 $stmt = $conexao->prepare("SELECT COUNT(*) as total FROM alunos WHERE professor_id = ?");

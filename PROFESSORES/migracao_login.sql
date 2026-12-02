@@ -86,4 +86,17 @@ SET @sql := IF(
 );
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
+-- 4. Recria a tabela de provas (usada pela área do aluno) caso não exista.
+CREATE TABLE IF NOT EXISTS `provas` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `aluno_id` int(11) NOT NULL,
+    `nota` int(11) DEFAULT 0,
+    `total` int(11) DEFAULT 0,
+    `percentual` decimal(5,2) DEFAULT 0.00,
+    `data_realizacao` timestamp NOT NULL DEFAULT current_timestamp(),
+    PRIMARY KEY (`id`),
+    KEY `provas_aluno_id` (`aluno_id`),
+    CONSTRAINT `provas_aluno_fk` FOREIGN KEY (`aluno_id`) REFERENCES `alunos` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 SELECT 'Migração concluída.' AS resultado;

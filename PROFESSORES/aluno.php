@@ -27,7 +27,7 @@ if (!$aluno) {
 $stmt_totais = $conexao->prepare("
     SELECT 
         COALESCE(SUM(estrelas), 0) as total_estrelas,
-        COALESCE(SUM(licoes_concluidas), 0) as total_licoes,
+        COUNT(DISTINCT estrutura_id, nivel_atual) as total_licoes,
         MAX(ultimo_acesso) as ultimo_acesso_prog
     FROM progresso 
     WHERE aluno_id = ?
@@ -40,10 +40,10 @@ $estrelas = (int)$totais['total_estrelas'];
 $licoes   = (int)$totais['total_licoes'];
 
 // Busca o progresso separado por estrutura (nível da trilha).
-// Cada atividade grava o registro com o estrutura_id correspondente,
-// então não se deve usar a soma global para distribuir entre os níveis.
+// Conta cada fase (nivel_atual) uma única vez: repetir uma atividade não
+// deve inflar a quantidade de fases concluídas.
 $stmt_niveis = $conexao->prepare("
-    SELECT estrutura_id, COALESCE(SUM(licoes_concluidas), 0) AS fases_concluidas
+    SELECT estrutura_id, COUNT(DISTINCT nivel_atual) AS fases_concluidas
     FROM progresso
     WHERE aluno_id = ?
     GROUP BY estrutura_id
@@ -57,8 +57,8 @@ while ($row_nivel = $resultado_niveis->fetch_assoc()) {
     $progresso_por_nivel[(int)$row_nivel['estrutura_id']] = (int)$row_nivel['fases_concluidas'];
 }
 
-// Cálculo do Progresso Geral (%)
-$TOTAL_FASES_APP = 85;
+// Cálculo do Progresso Geral (%) — 13 + 22 + 26 + 20 + 15 = 96 fases
+$TOTAL_FASES_APP = 96;
 $porcentagem_total = ($TOTAL_FASES_APP > 0) ? round(($licoes / $TOTAL_FASES_APP) * 100) : 0;
 
 $ultimo_acesso = $totais['ultimo_acesso_prog'] ?? $aluno['ultimo_acesso'] ?? null;
@@ -66,8 +66,8 @@ $ultimo_acesso = $totais['ultimo_acesso_prog'] ?? $aluno['ultimo_acesso'] ?? nul
 // Configuração dos Níveis
 $niveis_config = [
     1 => ['nome' => 'Nível 1: O Alfabeto', 'total' => 13],
-    2 => ['nome' => 'Nível 2: As Sílabas Fáceis', 'total' => 20],
-    3 => ['nome' => 'Nível 3: As Sílabas Complexas', 'total' => 25],
+    2 => ['nome' => 'Nível 2: As Sílabas Fáceis', 'total' => 22],
+    3 => ['nome' => 'Nível 3: As Sílabas Complexas', 'total' => 26],
     4 => ['nome' => 'Nível 4: Palavras e Pequenas Frases', 'total' => 20],
     5 => ['nome' => 'Nível 5: Leitura Fluente', 'total' => 15]
 ];
@@ -140,7 +140,7 @@ $niveis_config = [
             </div>
             <div class="card">
                 <h3>🎴 Lições</h3>
-                <span><?= $licoes ?>/85</span>
+                <span><?= $licoes ?>/<?= $TOTAL_FASES_APP ?></span>
             </div>
             <div class="card">
                 <h3>📊 Progresso</h3>
